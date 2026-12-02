@@ -8,6 +8,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { HomePage } from "@/pages/HomePage";
 import { scrollToTarget, scrollToTop } from "@/lib/scroll";
+import { canonicalUrl } from "@/lib/site";
 import "lenis/dist/lenis.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -67,6 +68,26 @@ function ScrollManager() {
   return null;
 }
 
+// One index.html serves every route, so the canonical URL is set per route here. There is
+// deliberately no static canonical in index.html: it would mark every page as a copy of "/".
+function CanonicalManager() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const href = canonicalUrl(pathname);
+    let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "canonical";
+      document.head.appendChild(link);
+    }
+    link.href = href;
+    document.head.querySelector('meta[property="og:url"]')?.setAttribute("content", href);
+  }, [pathname]);
+
+  return null;
+}
+
 function HashContactRedirect() {
   const { hash } = useLocation();
   return hash === "#contact" ? <Navigate to="/contact" replace /> : null;
@@ -107,6 +128,7 @@ export function App() {
     <BrowserRouter>
       <LazyMotion features={domAnimation} strict>
         <ScrollManager />
+        <CanonicalManager />
         <HashContactRedirect />
         <div className="w-full min-h-screen bg-[#e1e1e1] selection:bg-neutral-900 selection:text-white">
           {Agentation && (
