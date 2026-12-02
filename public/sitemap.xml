@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Add a /projects/<id> entry whenever a project is added to src/data/projects.ts. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://protovinci.com/</loc></url>
-  <url><loc>https://protovinci.com/services</loc></url>
-  <url><loc>https://protovinci.com/projects</loc></url>
-  <url><loc>https://protovinci.com/contact</loc></url>
-  <url><loc>https://protovinci.com/projects/rk-enterprises</loc></url>
-  <url><loc>https://protovinci.com/projects/firdosh</loc></url>
-  <url><loc>https://protovinci.com/projects/gullyculture</loc></url>
-  <url><loc>https://protovinci.com/projects/socialxbrand</loc></url>
-  <url><loc>https://protovinci.com/projects/wmc</loc></url>
-  <url><loc>https://protovinci.com/projects/awarddock</loc></url>
+  <url><loc>https://www.protovinci.com/</loc></url>
+  <url><loc>https://www.protovinci.com/services</loc></url>
+  <url><loc>https://www.protovinci.com/projects</loc></url>
+  <url><loc>https://www.protovinci.com/contact</loc></url>
+  <url><loc>https://www.protovinci.com/projects/rk-enterprises</loc></url>
+  <url><loc>https://www.protovinci.com/projects/firdosh</loc></url>
+  <url><loc>https://www.protovinci.com/projects/gullyculture</loc></url>
+  <url><loc>https://www.protovinci.com/projects/socialxbrand</loc></url>
+  <url><loc>https://www.protovinci.com/projects/wmc</loc></url>
+  <url><loc>https://www.protovinci.com/projects/awarddock</loc></url>
 </urlset>
