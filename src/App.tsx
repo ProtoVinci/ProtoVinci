@@ -9,6 +9,7 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import { HomePage } from "@/pages/HomePage";
 import { scrollToTarget, scrollToTop } from "@/lib/scroll";
 import { canonicalUrl } from "@/lib/site";
+import { getPageMeta } from "@/seo/meta";
 import "lenis/dist/lenis.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -68,12 +69,15 @@ function ScrollManager() {
   return null;
 }
 
-// One index.html serves every route, so the canonical URL is set per route here. There is
-// deliberately no static canonical in index.html: it would mark every page as a copy of "/".
-function CanonicalManager() {
+// The build (scripts/prerender.mjs) writes each route's own title, description and canonical
+// into its HTML. This keeps them correct as the visitor navigates client-side.
+function SeoManager() {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    const meta = getPageMeta(pathname);
+    if (!meta) return; // unknown route: it redirects, nothing to describe
+
     const href = canonicalUrl(pathname);
     let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!link) {
@@ -82,7 +86,16 @@ function CanonicalManager() {
       document.head.appendChild(link);
     }
     link.href = href;
-    document.head.querySelector('meta[property="og:url"]')?.setAttribute("content", href);
+
+    document.title = meta.title;
+    const set = (selector: string, value: string) =>
+      document.head.querySelector(selector)?.setAttribute("content", value);
+    set('meta[name="description"]', meta.description);
+    set('meta[property="og:url"]', href);
+    set('meta[property="og:title"]', meta.title);
+    set('meta[property="og:description"]', meta.description);
+    set('meta[name="twitter:title"]', meta.title);
+    set('meta[name="twitter:description"]', meta.description);
   }, [pathname]);
 
   return null;
@@ -128,7 +141,7 @@ export function App() {
     <BrowserRouter>
       <LazyMotion features={domAnimation} strict>
         <ScrollManager />
-        <CanonicalManager />
+        <SeoManager />
         <HashContactRedirect />
         <div className="w-full min-h-screen bg-[#e1e1e1] selection:bg-neutral-900 selection:text-white">
           {Agentation && (

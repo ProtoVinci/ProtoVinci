@@ -6,6 +6,9 @@
     <title>ProtoVinci - Technology & Digital Solutions Agency</title>
     <meta name="description" content="ProtoVinci is a Mumbai-based, full-service technology and digital solutions agency: websites and web apps, custom software, mobile apps, AI and automation, integrations, UI/UX, video and ongoing maintenance." />
     <meta name="theme-color" content="#e1e1e1" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <!-- Lets CSS hide the crawler copy that the build puts in #root (see scripts/prerender.mjs) -->
+    <script>document.documentElement.classList.add("js")</script>
 
     <!-- Link previews (WhatsApp, LinkedIn, X, iMessage…). Crawlers need absolute URLs; the image is 1200×630. -->
     <meta property="og:type" content="website" />
@@ -60,37 +63,11 @@
         outline: 2px solid #ffffff;
         outline-offset: 2px;
       }
+      /* Crawler-readable copy of each page; React replaces it on load. Shown only without JS. */
+      .js .seo-static { display: none; }
+      .seo-static { max-width: 760px; margin: 0 auto; padding: 32px 16px; line-height: 1.6; color: #111; }
     </style>
 
-    <!-- Schema.org Structured Data for Search Engines & AI Agents -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "ProtoVinci",
-      "url": "https://www.protovinci.com/",
-      "logo": "https://www.protovinci.com/og-image.jpg",
-      "image": "https://www.protovinci.com/og-image.jpg",
-      "description": "ProtoVinci is a Mumbai-based, full-service technology and digital solutions agency: websites and web apps, custom software, mobile apps, AI and automation, integrations, UI/UX, video and ongoing maintenance.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Mumbai",
-        "addressRegion": "Maharashtra",
-        "addressCountry": "IN"
-      },
-      "telephone": "+918097223030",
-      "email": "info@protovinci.com",
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          "opens": "09:00",
-          "closes": "19:00"
-        }
-      ],
-      "priceRange": "$$"
-    }
-    </script>
   </head>
   <body>
     <a href="#main-content" class="skip-to-content">Skip to main content</a>
