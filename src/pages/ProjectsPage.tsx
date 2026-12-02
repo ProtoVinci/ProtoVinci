@@ -66,14 +66,18 @@ export const ProjectsPage: React.FC = () => {
               <SectionLabel>Selected work · {firstYear} - Now</SectionLabel>
               <h1 className="m-0 mt-5 sm:mt-6 text-[clamp(40px,10.5vw,52px)] sm:text-[64px] md:text-[76px] lg:text-[84px] font-[600] leading-[0.98] tracking-[-0.045em] text-black">
                 {headline.map((line, i) => (
-                  <span key={i} className="block">
-                    {line.map(({ word, muted }, j) => (
-                      <React.Fragment key={word}>
-                        <span className={`hero-word inline-block ${muted ? "text-neutral-400" : ""}`}>{word}</span>
-                        {j < line.length - 1 && " "}
-                      </React.Fragment>
-                    ))}
-                  </span>
+                  // The space between line blocks keeps "platforms built" apart for crawlers.
+                  <React.Fragment key={i}>
+                    {i > 0 && " "}
+                    <span className="block">
+                      {line.map(({ word, muted }, j) => (
+                        <React.Fragment key={word}>
+                          <span className={`hero-word inline-block ${muted ? "text-neutral-400" : ""}`}>{word}</span>
+                          {j < line.length - 1 && " "}
+                        </React.Fragment>
+                      ))}
+                    </span>
+                  </React.Fragment>
                 ))}
               </h1>
             </div>

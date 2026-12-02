@@ -175,19 +175,26 @@ export const ContactPage: React.FC = () => {
           className="text-center text-[clamp(32px,10vw,40px)] sm:text-[54px] md:text-[66px] lg:text-[74px] font-[550] leading-[1.08] tracking-[-0.038em] text-[#000000] max-w-4xl mx-auto select-none m-0"
           style={{ fontFamily: "'Switzer', sans-serif" }}
         >
+          {/* Real spaces between words and lines so the heading reads as a sentence to search
+              engines and screen readers. A space is ~0.154em, matching the old 0.15em margin. */}
           {headlineLines.map((line, lIdx) => (
-            <span key={lIdx} className="block">
-              {line.map((item, index) => (
-                <span
-                  key={index}
-                  className={`contact-word inline-block mr-[0.15em] last:mr-0 ${
-                    item.highlight ? "text-[#757575] font-[500]" : "text-[#000000]"
-                  }`}
-                >
-                  {item.text}
-                </span>
-              ))}
-            </span>
+            <React.Fragment key={lIdx}>
+              {lIdx > 0 && " "}
+              <span className="block">
+                {line.map((item, index) => (
+                  <React.Fragment key={index}>
+                    {index > 0 && " "}
+                    <span
+                      className={`contact-word inline-block ${
+                        item.highlight ? "text-[#757575] font-[500]" : "text-[#000000]"
+                      }`}
+                    >
+                      {item.text}
+                    </span>
+                  </React.Fragment>
+                ))}
+              </span>
+            </React.Fragment>
           ))}
         </h1>
 

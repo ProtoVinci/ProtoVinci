@@ -125,16 +125,17 @@ export const ProjectDetailPage: React.FC = () => {
         {/* Big Editorial Headline */}
         <h1
           ref={headlineRef}
-          className="text-center text-[clamp(32px,10vw,40px)] sm:text-[54px] md:text-[68px] lg:text-[76px] font-[600] leading-[1.05] tracking-[-0.038em] text-[#000000] max-w-4xl mx-auto select-none m-0"
+          className="text-center text-[clamp(32px,10vw,40px)] sm:text-[54px] md:text-[68px] lg:text-[76px] font-[600] leading-[1.05] tracking-[-0.038em] [word-spacing:0.07em] text-[#000000] max-w-4xl mx-auto select-none m-0"
           style={{ fontFamily: "'Switzer', sans-serif" }}
         >
+          {/* Real spaces between the animated word spans, so the heading reads "Gully Culture"
+              (not "GullyCulture") to search engines and screen readers. The h1's word-spacing
+              widens the ~0.17em space to the original 0.24em gap. */}
           {titleWords.map((word, wIdx) => (
-            <span
-              key={wIdx}
-              className="project-title-word inline-block mr-[0.24em] last:mr-0 text-[#000000]"
-            >
-              {word}
-            </span>
+            <React.Fragment key={wIdx}>
+              {wIdx > 0 && " "}
+              <span className="project-title-word inline-block text-[#000000]">{word}</span>
+            </React.Fragment>
           ))}
         </h1>
 

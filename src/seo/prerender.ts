@@ -239,7 +239,7 @@ function project(meta: PageMeta, p: ProjectItem) {
 
 function contact(meta: PageMeta) {
   const url = canonicalUrl("/contact");
-  const main = `<h1>The first step toward better design today.</h1><p>Share your idea, system or process. Our developers, designers and automation specialists will take it from concept to execution.</p><p>Email: <a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a><br>Location: ${esc(CONTACT.location)}</p><h2>Project budgets</h2><ul>${BUDGET_OPTIONS.map(
+  const main = `<h1>The first step toward better solutions today.</h1><p>Share your idea, system or process. Our developers, designers and automation specialists will take it from concept to execution.</p><p>Email: <a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a><br>Location: ${esc(CONTACT.location)}</p><h2>Project budgets</h2><ul>${BUDGET_OPTIONS.map(
     (b) => `<li>${esc(b.label)}</li>`,
   ).join("")}</ul>`;
   const graph = [
